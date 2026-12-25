@@ -21,8 +21,9 @@ def load_clean_data():
     return df
 
 st.sidebar.markdown("#### Halaman Clustering")
-st.title("🧠 Segmentasi Cluster Pasien Baru")
-st.write("Masukkan data klinis pasien untuk mengetahui masuk ke dalam kelompok (cluster) mana.")
+st.markdown('<div class="section-head"><small>03 / CLUSTER STUDIO</small><h1>Patient Segmentation</h1><p>Temukan kelompok karakteristik berdasarkan lima fitur klinis.</p></div>', unsafe_allow_html=True)
+st.write("Masukkan lima atribut klinis untuk mengetahui kelompok dengan karakteristik serupa.")
+st.info("Hasil segmentasi merupakan analisis eksploratif, bukan diagnosis atau penilaian risiko medis.")
 
 if not MODEL_PATH.exists():
     st.error("File `model_cluster_pipeline.pkl` tidak ditemukan! Jalankan `python train_model.py` terlebih dahulu.")

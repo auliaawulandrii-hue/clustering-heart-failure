@@ -26,7 +26,18 @@ if tampilkan_bersih:
         0, df_tampil.loc[df_tampil["Cholesterol"] > 0, "Cholesterol"].median()
     )
 
-st.title("📊 Exploratory Data Analysis (EDA)")
+st.markdown('<div class="section-head"><small>01 / DATA EXPLORER</small><h1>Exploratory Data Analysis</h1><p>Kenali pola, distribusi dan kualitas data pasien.</p></div>', unsafe_allow_html=True)
+st.caption("Gunakan filter untuk mengeksplorasi karakteristik pasien.")
+a, b = st.columns(2)
+with a:
+    usia = st.slider("Rentang usia", int(df.Age.min()), int(df.Age.max()), (int(df.Age.min()), int(df.Age.max())))
+with b:
+    sex = st.multiselect("Jenis kelamin", sorted(df.Sex.unique()), default=sorted(df.Sex.unique()))
+df_tampil = df_tampil[df_tampil.Age.between(*usia) & df_tampil.Sex.isin(sex)].copy()
+if df_tampil.empty:
+    st.warning("Tidak ada data sesuai filter.")
+    st.stop()
+st.download_button("Unduh data hasil filter", df_tampil.to_csv(index=False), "eda_heart.csv", "text/csv")
 st.write("Eksplorasi distribusi data, anomali nilai nol, hubungan antar fitur, dan korelasi.")
 
 c1, c2, c3, c4 = st.columns(4)
